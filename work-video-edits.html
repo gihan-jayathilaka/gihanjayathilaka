@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Edits — Gihan Jayathilaka</title>
+    <meta name="description" content="Video edits by Gihan Jayathilaka — YouTube animations, Instagram reels, promo videos and long-form edits for clients worldwide.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gihan Jayathilaka">
+    <meta property="og:title" content="Video Edits — Gihan Jayathilaka">
+    <meta property="og:description" content="Video edits by Gihan Jayathilaka — YouTube animations, Instagram reels, promo videos and long-form edits for clients worldwide.">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!--
+    ============================================================================
+    HOW THIS PAGE WORKS (read this before touching anything else)
+    ============================================================================
+    You do NOT edit the grid HTML directly. Scroll down to the <script> and
+    find VIDEOS — that's the only thing you ever need to touch. Everything
+    else (the grid, the cards, the modal) is generated automatically from
+    that list. Same format as work-designs.html and work-blender-3d.html now, so
+    all three pages work the same way.
+
+    One { ... } block per video:
+      { title: "...", category: "...", url: "https://youtu.be/..." }
+
+    Example:
+      { title: "YouTube Animation Video", category: "YouTube Short", url: "https://youtu.be/JnqwwzqTGjg" },
+
+    Any normal YouTube link works — youtu.be/..., youtube.com/watch?v=...,
+    or youtube.com/shorts/... — the code figures out the video ID itself.
+
+    ORDER = DISPLAY ORDER. There's no numbering to manage — whichever block
+    is listed first shows first on the page. Want a great new project to
+    show at the top instead of the bottom? Just move its block to the top
+    of the VIDEOS list. Nothing else needs to change.
+
+    TO ADD A VIDEO: paste one new { ... } block into VIDEOS. That's it —
+    no HTML, no thumbnail to upload (pulled automatically from YouTube).
+
+    HOW TO DUPLICATE THIS PAGE FOR ANOTHER CATEGORY:
+      Copy this file, change the <title> and page heading, and reuse the
+      VIDEOS format for a video-based category, or copy the DESIGNS
+      pattern from work-designs.html if the new category is image-based.
+      For a mixed category (like 3D — both images and videos), copy
+      work-blender-3d.html instead, which already combines both.
+    ============================================================================
+    -->
+
+    <meta name="theme-color" content="#080808">
+    <link rel="icon" type="image/webp" href="./site/img/profile/GJ.webp">
+    <link rel="preload" href="./site/fonts/BigShoulders-Black.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./site/fonts/Kanit-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+    <link rel="stylesheet" href="./site/css/tailwind.css">
+    <link rel="stylesheet" href="./site/css/site.css">
+
+    <style>
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #080808;
+            color: white;
+            font-family: 'Kanit', 'Kanit Fallback', sans-serif;
+        }
+        .font-big-shoulders { font-family: 'Big Shoulders', sans-serif; }
+        .text-neon { color: #b5f800; }
+        ::selection { background-color: #b5f800; color: black; }
+
+        .nav-text {
+            font-family: 'Big Shoulders', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        /* ============ NAV DROPDOWN (Projects) — same as homepage ============ */
+        .nav-dropdown { position: relative; }
+        .nav-dropdown-trigger {
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-caret {
+            font-size: 0.65em;
+            transition: transform .25s ease;
+        }
+        .nav-dropdown-panel {
+            position: absolute;
+            top: calc(100% + 16px);
+            right: 0;
+            min-width: 190px;
+            background: #0c0c0c;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px);
+            transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+            z-index: 60;
+        }
+        .nav-dropdown:hover .nav-dropdown-panel,
+        .nav-dropdown.open .nav-dropdown-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .nav-dropdown:hover .nav-caret,
+        .nav-dropdown.open .nav-caret {
+            transform: rotate(180deg);
+        }
+        .nav-dropdown-panel a {
+            font-family: 'Kanit', 'Kanit Fallback', sans-serif;
+            font-weight: 500;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #cfcfcf;
+            padding: 10px 14px;
+            border-radius: 8px;
+            transition: background .2s ease, color .2s ease;
+        }
+        .nav-dropdown-panel a:hover {
+            background: rgba(181, 248, 0, 0.1);
+            color: #b5f800;
+        }
+        .nav-scrim {
+            position: fixed;
+            inset: 0;
+            z-index: 55;
+            background: rgba(4, 10, 9, 0.6);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .3s ease, visibility .3s ease;
+        }
+        .nav-scrim.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ============ SCROLL TO TOP — same as homepage ============ */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 26px;
+            right: 26px;
+            width: 48px;
+            height: 48px;
+            border-radius: 999px;
+            background: #b5f800;
+            color: #080808;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity .3s ease, transform .3s ease, visibility .3s ease;
+            z-index: 400;
+        }
+        .scroll-top-btn.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .scroll-top-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 34px;
+            border-radius: 999px;
+            border: 1px solid #3f3f46;
+            font-family: 'Kanit', 'Kanit Fallback', sans-serif;
+            font-weight: 500;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .btn:hover { border-color: #b5f800; color: #b5f800; }
+
+        /* Page header — small and quiet, the projects are the point */
+        .page-head { max-width: 1100px; margin: 0 auto; padding: 48px 24px 40px; }
+        .page-eyebrow {
+            font-family: 'Kanit', 'Kanit Fallback', sans-serif;
+            font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase;
+            color: #6b8a80; margin-bottom: 16px;
+        }
+        .page-title {
+            font-family: 'Big Shoulders', sans-serif; font-weight: 900;
+            font-size: clamp(2.4rem, 6vw, 4rem); text-transform: uppercase; line-height: 1;
+        }
+
+        .proj-grid {
+            max-width: 1100px; margin: 0 auto; padding: 0 24px 100px;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+        }
+        @media (max-width: 900px) { .proj-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        .proj-card {
+            display: block; border-radius: 16px; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: transform .3s ease, border-color .3s ease;
+            cursor: pointer; background: none; padding: 0; text-align: left; width: 100%;
+            position: relative;
+        }
+        .proj-card:hover { transform: translateY(-4px); border-color: rgba(181,248,0,0.4); }
+        .proj-thumb {
+            aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
+            position: relative; background: linear-gradient(160deg, #142019, #0a1512);
+            overflow: hidden;
+        }
+        .proj-thumb img {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; transition: transform .4s ease;
+        }
+        .proj-card:hover .proj-thumb img { transform: scale(1.06); }
+        .proj-play {
+            position: relative; z-index: 1;
+            width: 52px; height: 52px; border-radius: 999px;
+            background: rgba(8,8,8,0.55); border: 1px solid rgba(181,248,0,0.5);
+            display: flex; align-items: center; justify-content: center; color: #b5f800;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+        }
+        /* Sits ON the thumbnail now (not as a separate solid block below it) —
+           blurred and semi-transparent so the thumbnail still shows through. */
+        .proj-meta {
+            position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+            padding: 14px 18px 16px;
+            background: rgba(6, 6, 6, 0.45);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .proj-tag {
+            font-family: 'Kanit', 'Kanit Fallback', sans-serif; font-size: 0.7rem; letter-spacing: 0.15em;
+            text-transform: uppercase; color: #a8c2ba;
+        }
+        .proj-meta h3 {
+            font-family: 'Big Shoulders', sans-serif; font-weight: 800; font-size: 1.3rem;
+            text-transform: uppercase; margin-top: 4px; color: white;
+        }
+
+        /* ============ VIDEO MODAL — same cinematic pop-up as the homepage's "Watch My Story" ============ */
+        .reel-modal-overlay {
+            position: fixed; inset: 0; z-index: 1000;
+            display: flex; align-items: center; justify-content: center; gap: 24px;
+            background: rgba(4, 10, 9, 0.82);
+            backdrop-filter: blur(16px);
+            opacity: 0; visibility: hidden;
+            transition: opacity .45s ease, visibility .45s ease;
+        }
+        .reel-modal-overlay.active { opacity: 1; visibility: visible; }
+        .reel-modal-box {
+            position: relative;
+            width: min(920px, 90vw);
+            aspect-ratio: 16 / 9;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+            transform: scale(0.9);
+            transition: transform .45s ease;
+        }
+        .reel-modal-overlay.active .reel-modal-box { transform: scale(1); }
+        .yt-wrap { position: relative; width: 100%; height: 100%; background: #000; }
+        /* The YouTube API replaces the #yt-mount div with the actual <iframe> itself
+           (the div doesn't stay as a wrapper) — so this has to target #yt-mount
+           directly, not "an iframe inside #yt-mount". That mismatch was why the
+           video rendered at YouTube's tiny default size instead of filling the box. */
+        .yt-wrap #yt-mount { position: absolute; inset: 0; width: 100% !important; height: 100% !important; border: 0; }
+        .yt-controls {
+            position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+            display: flex; align-items: center; gap: 12px;
+            padding: 10px 16px;
+            background: linear-gradient(0deg, rgba(0,0,0,.88), rgba(0,0,0,.5) 70%, transparent);
+        }
+        .yt-ctrl-btn {
+            background: none; border: none; color: white; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            padding: 4px; flex-shrink: 0; transition: color .2s ease;
+        }
+        .yt-ctrl-btn:hover { color: #b5f800; }
+        .yt-progress {
+            flex: 1; height: 5px; border-radius: 999px;
+            background: rgba(255,255,255,.25); cursor: pointer; position: relative;
+        }
+        .yt-progress-fill {
+            position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+            background: #b5f800; border-radius: 999px; pointer-events: none;
+        }
+        .yt-time {
+            font-family: 'Kanit', 'Kanit Fallback', sans-serif; font-size: 0.72rem;
+            color: #ddd; white-space: nowrap; flex-shrink: 0;
+        }
+        .yt-volume-slider {
+            -webkit-appearance: none; appearance: none;
+            width: 70px; height: 4px; border-radius: 999px;
+            background: rgba(255,255,255,.25); cursor: pointer; flex-shrink: 0;
+        }
+        .yt-volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none;
+            width: 12px; height: 12px; border-radius: 999px; background: #b5f800;
+            cursor: pointer; border: none;
+        }
+        .yt-volume-slider::-moz-range-thumb {
+            width: 12px; height: 12px; border-radius: 999px; background: #b5f800;
+            cursor: pointer; border: none;
+        }
+        .yt-volume-slider::-webkit-slider-runnable-track { background: transparent; }
+        .yt-volume-slider::-moz-range-track { background: transparent; }
+        .reel-modal-close {
+            position: absolute; top: -52px; right: 0;
+            width: 40px; height: 40px; border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.25);
+            background: rgba(0,0,0,0.4); color: white;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 1.1rem;
+            transition: all .25s ease;
+        }
+        .reel-modal-close:hover { border-color: #b5f800; color: #b5f800; }
+        @media (max-width: 640px) { .reel-modal-close { top: -48px; right: 4px; } }
+        .reel-modal-arrow {
+            position: relative;
+            width: 46px; height: 46px; border-radius: 999px;
+            background: rgba(8,8,8,0.6); border: 1px solid rgba(255,255,255,0.2);
+            color: white; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all .25s ease; flex-shrink: 0;
+        }
+        .reel-modal-arrow:hover { border-color: #b5f800; color: #b5f800; }
+        @media (max-width: 900px) {
+            .reel-modal-overlay { flex-direction: column; gap: 16px; }
+            .reel-modal-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; }
+            .reel-modal-prev { left: 10px; }
+            .reel-modal-next { right: 10px; }
+        }
+        .reel-modal-fallback {
+            position: absolute; left: 0; right: 0; bottom: -38px;
+            text-align: center;
+            font-family: 'Kanit', 'Kanit Fallback', sans-serif; font-size: 0.78rem; letter-spacing: 0.04em;
+            color: #8a8a8a;
+        }
+        .reel-modal-fallback:hover { color: #b5f800; }
+    </style>
+</head>
+
+<body>
+
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Scroll to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <div class="nav-scrim" id="nav-scrim"></div>
+
+    <!-- NAV — matches the homepage. About links back to the homepage's About section,
+         Projects dropdown links back to the homepage's other categories. -->
+    <nav class="max-w-7xl mx-auto px-6 md:px-10 py-7 flex justify-between items-center relative z-[100] bg-transparent">
+        <a href="./index.html" class="nav-text">Gihan Jayathilaka</a>
+        <div class="flex gap-10">
+            <a href="./index.html#about" class="nav-text hover:text-[#b5f800] transition-colors">ABOUT</a>
+            <div class="nav-dropdown" id="nav-dropdown">
+                <button type="button" class="nav-text nav-dropdown-trigger hover:text-[#b5f800] transition-colors"
+                    id="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+                    PROJECTS <span class="nav-caret">&#9662;</span>
+                </button>
+                <div class="nav-dropdown-panel">
+                    <a href="./work-video-edits.html">Video Edits</a>
+                    <a href="./work-designs.html">Designs</a>
+                    <a href="./work-blender-3d.html">Blender 3D</a>
+                    <a href="./work-photo-video.html">Photography &amp; Videography</a>
+                    <a href="./work-beyond-the-brief.html">Beyond the Brief</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE TITLE — change this per category when you duplicate the file -->
+    <div class="page-head" id="main">
+        <p class="page-eyebrow">Highlighted Work</p>
+        <h1 class="page-title">Video <span class="text-neon">Edits</span></h1>
+    </div>
+
+    <!-- ================================================================
+         VIDEO GRID — auto-generated by JS, same idea as the Designs page.
+         You do NOT edit this HTML. Scroll down to the <script> and find
+         VIDEOS — that's the only thing you ever touch.
+         ================================================================ -->
+    <div class="proj-grid" id="videos-grid"></div>
+
+    <!-- Full-screen video modal — opens whichever project was clicked above.
+         Uses the YouTube IFrame API with controls:0, so YouTube's own title bar,
+         channel badge, and "Watch on YouTube" chrome never show — this custom
+         bar (play/pause, progress, mute, fullscreen) is the only UI visible. -->
+    <div class="reel-modal-overlay" id="reel-modal-overlay">
+        <button type="button" class="reel-modal-arrow reel-modal-prev" id="reel-modal-prev" aria-label="Previous video">&#8592;</button>
+        <div class="reel-modal-box">
+            <button type="button" class="reel-modal-close" id="reel-modal-close" aria-label="Close video">&times;</button>
+            <div class="yt-wrap">
+                <div id="yt-mount"></div>
+                <div class="yt-controls">
+                    <button type="button" id="yt-playpause" class="yt-ctrl-btn" aria-label="Play or pause">
+                        <svg id="yt-play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <svg id="yt-pause-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                    </button>
+                    <div class="yt-progress" id="yt-progress">
+                        <div class="yt-progress-fill" id="yt-progress-fill"></div>
+                    </div>
+                    <span class="yt-time" id="yt-time">0:00 / 0:00</span>
+                    <button type="button" id="yt-mute" class="yt-ctrl-btn" aria-label="Mute or unmute">
+                        <svg id="yt-mute-on-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                        <svg id="yt-mute-off-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    </button>
+                    <input type="range" id="yt-volume-slider" class="yt-volume-slider" min="0" max="100" value="60" aria-label="Volume">
+                    <button type="button" id="yt-fullscreen" class="yt-ctrl-btn" aria-label="Fullscreen">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg>
+                    </button>
+                </div>
+            </div>
+            <!-- Fallback for the rare video that refuses to embed — always points at the
+                 exact video currently open, updated by JS every time the modal opens. -->
+            <a href="#" id="reel-modal-fallback" target="_blank" class="reel-modal-fallback">
+                Not playing? Watch on YouTube &#8599;
+            </a>
+        </div>
+        <button type="button" class="reel-modal-arrow reel-modal-next" id="reel-modal-next" aria-label="Next video">&#8594;</button>
+    </div>
+
+    <!-- FOOTER — identical to the homepage -->
+    <footer class="border-t border-zinc-900 py-8 text-xs font-big-shoulders font-bold tracking-widest text-zinc-500 uppercase">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center md:text-left">
+            <div>GIHAN JAYATHILAKA</div>
+            <div class="text-center">ALL RIGHTS RESERVED</div>
+            <div class="md:text-right">VIDEO EDITOR AND GRAPHIC DESIGNER</div>
+        </div>
+    </footer>
+
+    <script src="./site/js/site.js"></script>
+    <script>
+        // ============================================================================
+        // THIS IS THE ONLY THING YOU EDIT TO ADD/REMOVE VIDEOS.
+        // One { ... } block per video. The ORDER THEY APPEAR HERE is the order
+        // they show on the page — want a new project to show first? Just paste
+        // its block at the TOP of this list. No numbering, nothing to renumber.
+        // ============================================================================
+        const VIDEOS = [
+            { title: "YouTube Animation Video", category: "YouTube Short", url: "https://youtu.be/JnqwwzqTGjg" },
+            { title: "YouTube Animation Video", category: "YouTube Short", url: "https://youtu.be/zprwJ6ue3Kk" },
+            { title: "YouTube Animation Video", category: "YouTube Short", url: "https://youtu.be/zXCDtHomT_U" },
+            { title: "Sham Properties Video", category: "Instagram Reel", url: "https://youtu.be/nxxYB_AobfE" },
+            { title: "Ref Hub Recruitment Trends", category: "Long Form", url: "https://youtu.be/XnmbCYrHq20" },
+            { title: "Ref Hub Recruitment Trends", category: "Short Form", url: "https://youtu.be/emdSr6_9F7c" },
+            { title: "Guitar Course Promo Video 1", category: "Promo Video", url: "https://youtu.be/eEXWF5U1ggw" },
+            { title: "Guitar Course Promo Video 2", category: "Promo Video", url: "https://youtu.be/N6ibzHAwAGY" },
+            { title: "YouTube Video", category: "Video Edit", url: "https://youtu.be/XZitHcqCskU" },
+        ];
+
+
+        // ===== Build the grid (everything below is automatic) =====
+        VIDEOS.forEach((v) => { v.videoId = Site.youTubeId(v.url); });
+        const player = Site.videoModal(VIDEOS.map((v) => v.videoId));
+        const videosGrid = document.getElementById('videos-grid');
+        VIDEOS.forEach((video) => {
+            if (!video.videoId) return console.warn('Not a YouTube link:', video.url);
+            videosGrid.appendChild(Site.card({
+                thumbHtml: Site.ytThumbTag(video.videoId, video.title),
+                category: video.category, title: video.title,
+                isVideo: true, videoId: video.videoId,
+                onClick: () => player.open(video.videoId)
+            }));
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designs — Gihan Jayathilaka</title>
+    <meta name="description" content="Graphic design by Gihan Jayathilaka — social media posts, carousels and posters for food, sports, property and lifestyle brands.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gihan Jayathilaka">
+    <meta property="og:title" content="Designs — Gihan Jayathilaka">
+    <meta property="og:description" content="Graphic design by Gihan Jayathilaka — social media posts, carousels and posters for food, sports, property and lifestyle brands.">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!--
+    ============================================================================
+    HOW THIS PAGE WORKS (read this before touching anything else)
+    ============================================================================
+    You do NOT edit the grid HTML directly. Scroll down to the <script> and
+    find DESIGNS — that's the only thing you ever need to touch. Everything
+    else (the grid, the cards, the carousel) is generated automatically
+    from that list. Same format as work-video-edits.html and work-blender-3d.html
+    now, so all three pages work the same way.
+
+    One { ... } block per project:
+      {
+          title: "...",
+          category: "...",
+          images: ["file1.png", "file2.png"]   <- one file = single image,
+      }                                            more than one = carousel
+
+    Example:
+      { title: "Burger Poster", category: "Social Media Post", images: ["Design 01_01_Burger Poster_Social Media Post.png", "Design 01_02_Burger Poster_Social Media Post.png"] },
+
+    File names go in ./assets/images/designs/ — put the actual files there.
+    THERE'S NO NAMING RULE ANYMORE — name new files however you like
+    ("burger-final.png", "render-v2.png", whatever). The strict "Design
+    NN_SS_..." naming was only needed for the old auto-parser; the existing
+    files keep their current names (already listed correctly below), you
+    just don't have to follow that pattern for anything new.
+
+    ORDER = DISPLAY ORDER. There's no numbering to manage — whichever block
+    is listed first shows first on the page. Want a great new design to
+    show at the top instead of the bottom? Just move its block to the top
+    of the DESIGNS list. Nothing else needs to change.
+
+    TO ADD A NEW DESIGN:
+      1. Drop the image file(s) into ./assets/images/designs/.
+      2. Paste one new { ... } block into DESIGNS, anywhere in the list —
+         its position there is its position on the page.
+      3. Save. That's it — no HTML editing required.
+
+    HOW TO DUPLICATE THIS PAGE FOR ANOTHER CATEGORY:
+      Copy this file, change the <title> and page heading, and reuse the
+      DESIGNS format for an image-based category, or copy the VIDEOS
+      pattern from work-video-edits.html if it's video-based. For a mixed
+      category (like 3D), copy work-blender-3d.html instead, which combines both.
+    ============================================================================
+    -->
+
+    <meta name="theme-color" content="#080808">
+    <link rel="icon" type="image/webp" href="./site/img/profile/GJ.webp">
+    <link rel="preload" href="./site/fonts/BigShoulders-Black.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./site/fonts/Kanit-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+    <link rel="stylesheet" href="./site/css/tailwind.css">
+    <link rel="stylesheet" href="./site/css/site.css">
+
+    <style>
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: #080808;
+            color: white;
+            font-family: 'Kanit', 'Kanit Fallback', sans-serif;
+        }
+        .font-big-shoulders { font-family: 'Big Shoulders', sans-serif; }
+        .text-neon { color: #b5f800; }
+        ::selection { background-color: #b5f800; color: black; }
+
+        .nav-text {
+            font-family: 'Big Shoulders', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        /* ============ NAV DROPDOWN (Projects) — same as the other pages ============ */
+        .nav-dropdown { position: relative; }
+        .nav-dropdown-trigger {
+            background: none; border: none; padding: 0; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .nav-caret { font-size: 0.65em; transition: transform .25s ease; }
+        .nav-dropdown-panel {
+            position: absolute; top: calc(100% + 16px); right: 0; min-width: 190px;
+            background: #0c0c0c; border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px; padding: 8px; display: flex; flex-direction: column; gap: 2px;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+            opacity: 0; visibility: hidden; transform: translateY(-6px);
+            transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+            z-index: 60;
+        }
+        .nav-dropdown:hover .nav-dropdown-panel,
+        .nav-dropdown.open .nav-dropdown-panel { opacity: 1; visibility: visible; transform: translateY(0); }
+        .nav-dropdown:hover .nav-caret,
+        .nav-dropdown.open .nav-caret { transform: rotate(180deg); }
+        .nav-dropdown-panel a {
+            font-family: 'Kanit', 'Kanit Fallback', sans-serif; font-weight: 500; font-size: 0.78rem;
+            letter-spacing: 0.06em; text-transform: uppercase; color: #cfcfcf;
+            padding: 10px 14px; border-radius: 8px; transition: background .2s ease, color .2s ease;
+        }
+        .nav-dropdown-panel a:hover { background: rgba(181, 248, 0, 0.1); color: #b5f800; }
+        .nav-scrim {
+            position: fixed; inset: 0; z-index: 55;
+            background: rgba(4, 10, 9, 0.6); backdrop-filter: blur(2px);
+            opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s ease;
+        }
+        .nav-scrim.active { opacity: 1; visibility: visible; }
+
+        /* ============ SCROLL TO TOP — same as the other pages ============ */
+        .scroll-top-btn {
+            position: fixed; bottom: 26px; right: 26px; width: 48px; height: 48px;
+            border-radius: 999px; background: #b5f800; color: #080808; border: none;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            opacity: 0; visibility: hidden; transform: translateY(10px);
+            transition: opacity .3s ease, transform .3s ease, visibility .3s ease;
+            z-index: 400;
+        }
+        .scroll-top-btn.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .scroll-top-btn:hover { transform: translateY(-3px); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 15px 34px; border-radius: 999px; border: 1px solid #3f3f46;
+            font-family: 'Kanit', 'Kanit Fallback', sans-serif; font-weight: 500; font-size: 0.8rem;
+            letter-spacing: 0.15em; text-transform: uppercase; transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .btn:hover { border-color: #b5f800; color: #b5f800; }
+
+        .page-head { max-width: 1100px; margin: 0 auto; padding: 48px 24px 40px; }
+        .page-eyebrow {
+            font-family: 'Kanit', 'Kanit Fallback', sans-serif; font-size: 0.8rem; letter-spacing: 0.3em;
+            text-transform: uppercase; color: #6b8a80; margin-bottom: 16px;
+        }
+        .page-title {
+            font-family: 'Big Shoulders', sans-serif; font-weight: 900;
+            font-size: clamp(2.4rem, 6vw, 4rem); text-transform: uppercase; line-height: 1;
+        }
+
+        /* ============ GRID — populated by JS, same card look as Video Edits ============ */
+        .proj-grid {
+            max-width: 1100px; margin: 0 auto; padding: 0 24px 100px;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+        }
+        @media (max-width: 900px) { .proj-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        .proj-card {
+            display: block; border-radius: 16px; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: transform .3s ease, border-color .3s ease;
+            cursor: pointer; background: none; padding: 0; text-align: left; width: 100%;
+            position: relative;
+        }
+        .proj-card:hover { transform: translateY(-4px); border-color: rgba(181,248,0,0.4); }
+        .proj-thumb {
+            aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
+            position: relative; background: linear-gradient(160deg, #142019, #0a1512);
+            overflow: hidden;
+        }
+        .proj-thumb img {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; transition: transform .4s ease;
+        }
+        .proj-card:hover .proj-thumb img { transform: scale(1.06); }
+        .proj-play {
+            position: relative; z-index: 1;
+            width: 52px; height: 52px; border-radius: 999px;
+            background: rgba(8,8,8,0.55); border: 1px solid rgba(181,248,0,0.5);
+            display: flex; align-items: center; justify-content: center; color: #b5f800;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+        }
+        .proj-count-badge {
+            position: absolute; top: 10px; right: 10px; z-index: 1;
+            background: rgba(8,8,8,0.7); border: 1px solid rgba(255,255,255,0.15);
+            color: white; font-family: 'Kanit', 'Kanit Fallback', sans-serif; font-size: 0.68rem;
+            padding: 3px 9px; border-radius: 999px; backdrop-filter: blur(4px);
+        }
+        /* Sits ON the image now (not as a separate solid block below it) —
+           blurred and semi-transparent so the design/thumbnail still shows through. */
+        .proj-meta {
+            position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+            padding: 14px 18px 16px;
+            background: rgba(6, 6, 6, 0.45);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .proj-tag {
+            font-family: 'Kanit', 'Kanit Fallback', sans-serif; font-size: 0.7rem; letter-spacing: 0.15em;
+            text-transform: uppercase; color: #a8c2ba;
+        }
+        .proj-meta h3 {
+            font-family: 'Big Shoulders', sans-serif; font-weight: 800; font-size: 1.3rem;
+            text-transform: uppercase; margin-top: 4px; color: white;
+        }
+
+        /* ============ LIGHTBOX — same cinematic feel as the video modal ============ */
+        .lightbox-overlay {
+            position: fixed; inset: 0; z-index: 1000;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(4, 10, 9, 0.88);
+            backdrop-filter: blur(16px);
+            opacity: 0; visibility: hidden;
+            transition: opacity .4s ease, visibility .4s ease;
+        }
+        .lightbox-overlay.active { opacity: 1; visibility: visible; }
+        .lightbox-box {
+            position: relative;
+            width: min(880px, 90vw);
+            max-height: 86vh;
+            display: flex; align-items: center; justify-content: center;
+            transform: scale(0.92);
+            transition: transform .4s ease;
+        }
+        .lightbox-overlay.active .lightbox-box { transform: scale(1); }
+        .lightbox-box img {
+            max-width: 100%; max-height: 86vh; border-radius: 12px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6); display: block;
+        }
+        .lightbox-close {
+            position: absolute; top: -50px; right: 0;
+            width: 40px; height: 40px; border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.25);
+            background: rgba(0,0,0,0.4); color: white;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 1.1rem; transition: all .25s ease;
+        }
+        .lightbox-close:hover { border-color: #b5f800; color: #b5f800; }
+        .lightbox-arrow {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 46px; height: 46px; border-radius: 999px;
+            background: rgba(8,8,8,0.6); border: 1px solid rgba(255,255,255,0.2);
+            color: white; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all .25s ease; z-index: 2;
+        }
+        .lightbox-arrow:hover { border-color: #b5f800; color: #b5f800; }
+        .lightbox-prev { left: -60px; }
+        .lightbox-next { right: -60px; }
+        @media (max-width: 900px) {
+            .lightbox-prev { left: 8px; }
+            .lightbox-next { right: 8px; }
+        }
+        .lightbox-counter {
+            position: absolute; bottom: -38px; left: 0; right: 0; text-align: center;
+            font-family: 'Kanit', 'Kanit Fallback', sans-serif; font-size: 0.78rem; letter-spacing: 0.08em;
+            color: #8a8a8a;
+        }
+        .lightbox-dots {
+            position: absolute; bottom: -38px; left: 0; right: 0;
+            display: flex; justify-content: center; gap: 8px;
+        }
+        .lightbox-dots.has-counter { display: none; }
+        .lightbox-dot {
+            width: 7px; height: 7px; border-radius: 999px;
+            background: rgba(255,255,255,0.3); cursor: pointer; transition: background .2s ease;
+        }
+        .lightbox-dot.active { background: #b5f800; }
+    </style>
+</head>
+
+<body>
+
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Scroll to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <div class="nav-scrim" id="nav-scrim"></div>
+
+    <!-- NAV — matches the homepage and Video Edits page -->
+    <nav class="max-w-7xl mx-auto px-6 md:px-10 py-7 flex justify-between items-center relative z-[100] bg-transparent">
+        <a href="./index.html" class="nav-text">Gihan Jayathilaka</a>
+        <div class="flex gap-10">
+            <a href="./index.html#about" class="nav-text hover:text-[#b5f800] transition-colors">ABOUT</a>
+            <div class="nav-dropdown" id="nav-dropdown">
+                <button type="button" class="nav-text nav-dropdown-trigger hover:text-[#b5f800] transition-colors"
+                    id="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+                    PROJECTS <span class="nav-caret">&#9662;</span>
+                </button>
+                <div class="nav-dropdown-panel">
+                    <a href="./work-video-edits.html">Video Edits</a>
+                    <a href="./work-designs.html">Designs</a>
+                    <a href="./work-blender-3d.html">Blender 3D</a>
+                    <a href="./work-photo-video.html">Photography &amp; Videography</a>
+                    <a href="./work-beyond-the-brief.html">Beyond the Brief</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-head" id="main">
+        <p class="page-eyebrow">Highlighted Work</p>
+        <h1 class="page-title">DE<span class="text-neon">SIGNS</span></h1>
+    </div>
+
+    <!-- Grid is built entirely by JS — see DESIGNS near the bottom of this file -->
+    <div class="proj-grid" id="designs-grid"></div>
+
+    <!-- Lightbox — opens whichever design was clicked, with prev/next if it has more than one image -->
+    <div class="lightbox-overlay" id="lightbox-overlay">
+        <div class="lightbox-box">
+            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+            <button type="button" class="lightbox-arrow lightbox-prev" id="lightbox-prev" aria-label="Previous image">&#8592;</button>
+            <img id="lightbox-img" alt="" decoding="async">
+            <button type="button" class="lightbox-arrow lightbox-next" id="lightbox-next" aria-label="Next image">&#8594;</button>
+            <div class="lightbox-counter" id="lightbox-counter"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER — identical to the other pages -->
+    <footer class="border-t border-zinc-900 py-8 text-xs font-big-shoulders font-bold tracking-widest text-zinc-500 uppercase">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center md:text-left">
+            <div>GIHAN JAYATHILAKA</div>
+            <div class="text-center">ALL RIGHTS RESERVED</div>
+            <div class="md:text-right">VIDEO EDITOR AND GRAPHIC DESIGNER</div>
+        </div>
+    </footer>
+
+    <script src="./site/js/site.js"></script>
+    <script>
+        // ============================================================================
+        // THIS IS THE ONLY THING YOU EDIT TO ADD/REMOVE DESIGNS.
+        // One filename per line, following the naming rule explained at the top
+        // of this file. Order here = order shown on the page.
+        // Originals live in ASSETS/IMAGES/DESIGNS/ — then run optimize-images.py.
+        //
+        // FORMAT (strict, 4 parts separated by underscores):
+        //   Design {NN}_{SS}_{Project Name}_{Category}.ext
+        //   NN = design number (same NN on multiple lines = same card/carousel)
+        //   SS = image order within that design (01, 02, 03...)
+        //
+        // NOTE: image files on disk must be RENAMED to match these exact names
+        // (including the .png/.jpg extension) — the code can't read your old
+        // filenames, it looks for these specific ones.
+        // ============================================================================
+        const DESIGNS = [
+            {
+                title: "Burger Poster",
+                category: "Social Media Post",
+                images: ["Design 01_01_Burger Poster_Social Media Post.png", "Design 01_02_Burger Poster_Social Media Post.png"]
+            },
+            {
+                title: "Noodles Poster",
+                category: "Social Media Post",
+                images: ["Design 02_01_Noodles Poster_Social Media Post.png"]
+            },
+            {
+                title: "Strawberry Poster",
+                category: "Social Media Post",
+                images: ["Design 03_01_Strawberry Poster_Social Media Post.png"]
+            },
+            {
+                title: "Brindleberry",
+                category: "Social Media Post",
+                images: [
+                    "Design 04_01_Brindleberry_Social Media Post.png",
+                    "Design 04_02_Brindleberry_Social Media Post.png",
+                    "Design 04_03_Brindleberry_Social Media Post.png"
+                ]
+            },
+            {
+                title: "NIKE",
+                category: "Social Media Post",
+                images: [
+                    "Design 05_01_NIKE_Social Media Post.png",
+                    "Design 05_02_NIKE_Social Media Post.png",
+                    "Design 05_03_NIKE_Social Media Post.png"
+                ]
+            },
+            {
+                title: "SPORTS",
+                category: "Social Media Post",
+                images: ["Design 06_01_SPORTS_Social Media Post.png"]
+            },
+            {
+                title: "SHAM PROPERTIES",
+                category: "Social Media Carousel Post",
+                images: [
+                    "Design 07_01_SHAM PROPERTIES_Social Media Carousel Post.png",
+                    "Design 07_02_SHAM PROPERTIES_Social Media Carousel Post.png",
+                    "Design 07_03_SHAM PROPERTIES_Social Media Carousel Post.png",
+                    "Design 07_04_SHAM PROPERTIES_Social Media Carousel Post.png"
+                ]
+            },
+            {
+                title: "Green Earth",
+                category: "Social Media Post",
+                images: [
+                    "Design 08_01_Green Earth_Social Media Post.png",
+                    "Design 08_02_Green Earth_Social Media Post.png",
+                    "Design 08_03_Green Earth_Social Media Post.png"
+                ]
+            },
+        ];
+        // ===== Everything below is automatic =====
+        // Images load from site/img/designs/ (fast copies made by optimize-images.py);
+        // if a fast copy is missing, the original in ASSETS/IMAGES/DESIGNS/ is used.
+        const viewer = Site.lightbox(DESIGNS.map((d) =>
+            d.images.map((file, i) => ({ ...Site.image('designs', file, 'full'), alt: d.title + (d.images.length > 1 ? ' — image ' + (i + 1) : '') }))
+        ));
+        const grid = document.getElementById('designs-grid');
+        DESIGNS.forEach((design, index) => {
+            grid.appendChild(Site.card({
+                thumbHtml: Site.imgTag('designs', design.images[0], 'thumb', design.title),
+                category: design.category, title: design.title,
+                count: design.images.length,
+                onClick: () => viewer.open(index, 0)
+            }));
+        });
+    </script>
+
+</body>
+</html>

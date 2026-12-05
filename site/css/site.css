@@ -1,0 +1,71 @@
+/* =============================================================================
+   site.css — shared extras for every page (fonts, accessibility, polish).
+   Page-specific styles still live in each page's own <style> block.
+   ============================================================================= */
+
+/* ---------- Self-hosted fonts (small Latin-only WOFF2 files) ---------- */
+@font-face { font-family: 'Big Shoulders'; src: url('../fonts/BigShoulders-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Big Shoulders'; src: url('../fonts/BigShoulders-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Big Shoulders'; src: url('../fonts/BigShoulders-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Big Shoulders'; src: url('../fonts/BigShoulders-ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Big Shoulders'; src: url('../fonts/BigShoulders-Black.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Kanit'; src: url('../fonts/Kanit-Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Kanit'; src: url('../fonts/Kanit-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Kanit'; src: url('../fonts/Kanit-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Kanit'; src: url('../fonts/Kanit-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+/* Matching fallback so text doesn't jump when the real font arrives */
+@font-face { font-family: 'Kanit Fallback'; src: local('Arial'); size-adjust: 104%; ascent-override: 98%; descent-override: 30%; }
+
+body { font-family: 'Kanit', 'Kanit Fallback', system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+/* ---------- Keyboard focus: clear neon ring, only for keyboard users ---------- */
+:focus { outline: none; }
+:focus-visible { outline: 2px solid #b5f800; outline-offset: 3px; border-radius: 6px; }
+.proj-card:focus-visible, .project-card:focus-visible { outline-offset: 4px; border-radius: 16px; }
+
+/* Skip link — invisible until you press Tab */
+.skip-link {
+    position: absolute; left: 16px; top: -60px; z-index: 2000;
+    background: #b5f800; color: #080808; padding: 10px 18px; border-radius: 999px;
+    font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+    transition: top .2s ease;
+}
+.skip-link:focus { top: 16px; }
+
+/* Current page in the Projects menu */
+.nav-dropdown-panel a[aria-current="page"] { color: #b5f800; background: rgba(181, 248, 0, 0.08); }
+
+/* Hover-only menus on touch screens shouldn't open by "sticky hover" */
+@media (hover: none) {
+    .nav-dropdown:hover .nav-dropdown-panel { opacity: 0; visibility: hidden; transform: translateY(-6px); }
+    .nav-dropdown.open .nav-dropdown-panel { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav-dropdown:hover .nav-caret { transform: none; }
+    .nav-dropdown.open .nav-caret { transform: rotate(180deg); }
+}
+
+/* Grid cards: soft placeholder while the picture loads, no layout jump */
+.proj-thumb, .project-thumb { background-color: #111; }
+.proj-thumb img, .project-thumb img { background: linear-gradient(110deg, #121212 30%, #1b1b1b 50%, #121212 70%); background-size: 200% 100%; }
+
+/* Pop-ups become visible instantly when opening (so keyboard focus can move
+   into them right away); they still fade out normally when closing. */
+.lightbox-overlay.active, .reel-modal-overlay.active { transition: opacity .4s ease, visibility 0s; }
+
+/* Image viewer: fade between pictures */
+#lightbox-img { transition: opacity .25s ease; }
+#lightbox-img.is-loading { opacity: .35; }
+
+/* Small screens: keep the nav from overflowing */
+@media (max-width: 480px) {
+    .nav-text { font-size: 1.15rem !important; }
+    nav .flex.gap-10 { gap: 1.25rem; }
+}
+
+/* Respect "reduce motion" in the OS settings */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    .work-scroll { animation: none !important; }
+    .work-scroll-wrap { overflow-x: auto; }
+}
